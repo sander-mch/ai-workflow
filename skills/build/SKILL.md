@@ -37,7 +37,7 @@ Pick the first row that matches:
 |---|---|
 | Markup, styling, copy, config | None. Say in one line that you skipped tests. |
 | New logic (branch, loop, parser, state, money, security) | One test at the seam, then `tester` green. |
-| Bug fix | First a test that reproduces it, `tester` confirms **red**, then fix, then `tester` green. |
+| Bug fix | First a test that reproduces it, `tester` confirms **red**, then fix, then `tester` green. Handed a reproducing test already confirmed red (by `bugfix`): start at the fix. |
 | Slice of a design doc, or touches audit trail, e-signatures, permissions or released records | Red/green per behaviour row, then one `skeptic` round (section 5). |
 
 **Seam:** the public interface where behaviour is observable (component inputs/outputs and rendered DOM, a service's public methods, a reducer or selector, an HTTP endpoint). State it in one line. Ask the user only when it's a new module with more than one plausible seam.

@@ -28,6 +28,7 @@ Don't rewrite or reformat code unrelated to the task. Don't edit generated files
  
 - **Plan** features with several behaviours or an undecided interface using the `architect` skill. Design docs live in `<repo>/docs/design/`.
 - **Build** any code change with the `build` skill. It scales test proof to risk; if the request points to a design doc, follow it.
+- **Fix** a reported bug (a ticket, or "fix this bug") with the `bugfix` skill: confirm with a failing test, fix, skeptic, review, full test run.
 - **Review**: the `build` skill runs the `skeptic` agent on high-risk changes. When asked for a review (PR, branch, commit, older code), use the `review` skill.
 ## Delegation
  

@@ -18,7 +18,7 @@ Or inside Claude Code: `/plugin marketplace add sander-mch/ai-workflow`, then `/
 The plugin is installed for your user, so it works wherever you start Claude Code. Check:
 - `/plugin` lists `ai-workflow@ai-workflow` as enabled
 - `/agents` lists `junior`, `tester` and `skeptic`
-- typing `/ai-workflow:` shows `architect`, `build` and `review`
+- typing `/ai-workflow:` shows `architect`, `build`, `bugfix` and `review`
 
 `skeptic` and `tester` use skills from the `mes-agentic-harness` plugin, so install that plugin too.
 
@@ -58,6 +58,7 @@ Agents **read** Jira and Notion (tickets, acceptance criteria, linked pages) but
 | Who | Reads |
 |---|---|
 | `architect` | The ticket: acceptance criteria become *proposed* behaviour rows |
+| `bugfix` | The ticket: expected, actual and steps to reproduce |
 | `skeptic`, `review` | The ticket: the change is checked against its acceptance criteria |
 | `junior` | Broad JQL and Notion searches |
 
@@ -129,6 +130,7 @@ Helpers only report. All changes go through the main agent, so there's one place
 | Build | `/build implement slice N of docs/design/<feature>.md` | Tests and code, one vertical slice at a time |
 | Verify | automatic inside `/build` | Proof scales with risk (see below) |
 | Review | `/review` | Plain-English report for a PR, branch or commit |
+| Bug | `/bugfix MCH-1234` | Read ticket → find cause → failing test (`tester` red), then hands off to `build` → `skeptic` → `review` → full suite + lint → commit, plus a ticket comment draft |
 
 `/build` picks how much proof a change needs:
 
@@ -148,6 +150,7 @@ Plugin skills carry the plugin name: `/build` is typed `/ai-workflow:build`. Cla
 ```text
 /ai-workflow:architect operators can record a deviation during a batch step
 /ai-workflow:build implement slice 1 of docs/design/batch-deviation.md
+/ai-workflow:bugfix MCH-1234
 /ai-workflow:build fix: expiry date before manufacture date is accepted
 /ai-workflow:build add a tooltip to the batch status badge
 /ai-workflow:review branch
