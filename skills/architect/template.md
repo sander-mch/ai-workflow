@@ -2,6 +2,8 @@
 
 <!-- Copy to docs/design/<feature>.md. Aim for one page. Skip it entirely for changes a one-line prompt can describe. -->
 
+**Status:** draft <!-- draft | approved: approved only when the skeptic passes every slice -->
+
 ## Problem
 
 <!-- 2–3 sentences. Who needs what, and why now. No solution here. -->

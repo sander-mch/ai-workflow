@@ -68,12 +68,30 @@ Order the slices vertically: each is one test-to-code cycle that works end to en
 
 Before saving, reread the doc and remove anything speculative: future phases, "nice to have", sections with nothing real in them. One page is the target. Then write it to `docs/design/<feature>.md`.
 
+## 7. Skeptic pass
+
+Spawn the `skeptic` agent with **only** the user's original request (verbatim), the Jira key if any, and the path of the doc. Never send your own reasoning or the interview. Tell it that this is a review of a design doc, not of a code change, so there is no diff, and ask it to try to prove the design wrong:
+- **Missed reuse**: an existing component, store, service or pattern that already does part of this, or a similar feature the doc doesn't follow.
+- **Wrong seams**: behaviour that can't be observed at the seams the doc names, or a seam that doesn't exist in the code.
+- **Behaviour table**: an acceptance criterion with no row, a row without real literals, a Then that contradicts the code or the ticket, a missing main error path or boundary.
+- **Unneeded design**: a new layer, abstraction or dependency without two concrete uses in this feature.
+- **Slices**: a slice that isn't end to end, a Behaviour row no slice covers, an order that leaves the riskiest behaviour last.
+- **Must not cut**: validation, audit trail, e-signature, permissions or accessibility that the feature touches but the doc doesn't mention.
+
+Ask it for a verdict **per slice** (`Slice N: PASS | FIX`) on top of its usual format, with each finding tied to the slice it affects, or to `doc` when it affects the whole design.
+
+Then for each finding: fix it in the doc if the code or the ticket settles it. If only the user can settle it, ask the user. Never change a confirmed Then on the skeptic's word alone: ask the user. Save the doc and send it back to the skeptic, again with only the request, the Jira key and the path.
+
+**Approval.** At most 3 skeptic rounds. The doc is approved only when, in the same round, the skeptic gives every slice PASS and has no MUST FIX left (a `doc` finding counts too). Only then set **Status:** to `approved`. If round 3 still has a FIX, leave the status at `draft`, list each remaining MUST FIX under Open questions with its slice, and stop: don't argue a finding away to reach approval, and don't run a fourth round.
+
 ## Final reply
 
 - Path of the doc
+- The status (approved, or draft after 3 rounds), the number of skeptic rounds, each slice's last verdict, and what you changed or left open because of the skeptic
 - Open questions that still need an answer, if any
-- The prompt to start building:
+- Only if the doc is approved, the prompt to start building:
   `/build implement slice 1 of docs/design/<feature>.md`
+  If it is still a draft, say what needs the user's answer before another `/architect` run can approve it.
 - If there is a ticket: a **draft** comment for it (a two-line summary, a link to the doc, the slices as a checklist) for the user to post. Never post it, create subtasks or change the ticket yourself.
 
 Don't start implementing, even if asked to "just continue". Implementation goes through `/build`, preferably in a fresh session.
