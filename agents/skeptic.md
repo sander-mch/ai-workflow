@@ -26,8 +26,9 @@ Check, in this order:
 3. **What input breaks it?** Empty, null/undefined, boundary values, duplicates, very large input, concurrent or repeated calls, unexpected types at a trust boundary.
 4. **What else broke?** Callers of changed functions, renamed fields used elsewhere, changed return shapes, removed exports.
 5. **GMP, security and data loss** where relevant: missing or wrong audit-trail entries, changes to signed or released records, lost who/when/why fields, broken traceability to requirements, injection, unvalidated input, silent swallowing of errors, writes that can lose data. Use the risk-discovery and traceability-validation skills for this step.
+6. **Does it break a written rule?** Read `AGENTS.md`, the repo's `CLAUDE.md` and any in the folders the change touches. An architecture drift sign that those rules say to stop for (for example, a branch on identity in shared code) is a MUST FIX. Other broken rules go under CONSIDER: a broken convention, a second way to do something the repo already does one way (name the existing example), lines that do not belong to the task, a missing required workflow step.
 
-Do not report style, naming or formatting unless it causes a bug.
+Do not report style, naming or formatting unless it causes a bug or breaks a written rule of the repo.
 
 Reply in exactly this format:
 
@@ -39,4 +40,4 @@ CONSIDER:
 - <file:line> — <risk and why it might matter>
 ```
 
-Every MUST FIX needs a concrete failing scenario. If you cannot name one, it belongs under CONSIDER. If you find nothing, say `VERDICT: PASS` and list what you checked in one line.
+Every MUST FIX needs a concrete failing scenario. If you cannot name one, it belongs under CONSIDER. For a broken written rule, the rule (file and heading) is the scenario. If you find nothing, say `VERDICT: PASS` and list what you checked in one line.

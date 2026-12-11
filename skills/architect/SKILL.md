@@ -28,6 +28,7 @@ If the change fits in a clear one-line prompt (one component, one rule, obvious 
 Before the first question:
 - If the request names a Jira ticket (key or link), fetch it: description, acceptance criteria, comments, linked issues and linked Notion pages. Put the key in the doc's **Ticket** line. Each acceptance criterion becomes a *proposed* Behaviour row (it still needs the user's confirmation, see step 3). Gaps or contradictions between the ticket and the code go to Open questions. Don't copy customer or batch data into the doc.
 - Read `GLOSSARY.md` and any ADRs for this area. Use their terms in the doc.
+- Read the repo's `AGENTS.md` and `CLAUDE.md`. Their architecture rules and conventions bind the design.
 - Find a similar existing feature and how it's built. That is the default pattern.
 - Find what can be reused: components, services, selectors, utils, Angular or browser features, installed dependencies.
 - Find the existing seams: public interfaces where this feature's behaviour would be observed.
@@ -56,6 +57,7 @@ The `build` skill treats each row's expected value as the source of truth for a 
 ## 4. Design rules
 
 - Extend existing modules before creating new ones. Follow the pattern of the most similar existing feature unless there's a stated reason not to.
+- The design follows the repo's written rules. If the request can only be met by breaking one, tell the user which rule, what breaking it costs and the alternative that fits, and record their choice under Decisions.
 - No new layer, abstraction, base class or generic helper without two concrete uses in this feature.
 - No new dependency without the user's explicit OK. Record it under Decisions.
 - Every Decision has a one-line *why*. A decision that will outlive this feature becomes an ADR draft. Propose it; don't write it unasked.
@@ -75,6 +77,7 @@ Spawn the `skeptic` agent with **only** the user's original request (verbatim), 
 - **Wrong seams**: behaviour that can't be observed at the seams the doc names, or a seam that doesn't exist in the code.
 - **Behaviour table**: an acceptance criterion with no row, a row without real literals, a Then that contradicts the code or the ticket, a missing main error path or boundary.
 - **Unneeded design**: a new layer, abstraction or dependency without two concrete uses in this feature.
+- **Breaks a written rule**: a design that breaks a rule in the repo's `AGENTS.md` or `CLAUDE.md`, or adds a second way to do something the repo already does one way, without a Decision that records the user's OK.
 - **Slices**: a slice that isn't end to end, a Behaviour row no slice covers, an order that leaves the riskiest behaviour last.
 - **Must not cut**: validation, audit trail, e-signature, permissions or accessibility that the feature touches but the doc doesn't mention.
 
