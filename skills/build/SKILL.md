@@ -17,6 +17,7 @@ The best code is the code never written. Solve the whole problem with the least 
 ## 1. Scope before you write
 
 - Read the task and the code it touches. If the request points to a design doc, its Behaviour table is the spec and its Non-goals are off limits.
+- Read the written rules (`AGENTS.md`, the repo's `CLAUDE.md` and any in the folders you touch, the lint config) and the nearest existing feature that does the same kind of thing: that feature is the pattern to copy. If the task as asked would break one of those rules, say so before writing: name the rule, propose the alternative that fits, and let the user choose.
 - List every place the change must reach: callers, tests, fixtures, config, exports. For a bug fix, grep every caller of the function you touch and fix the root cause once in the shared code.
 - Check what the change could break: data it would destroy or expose, callers that stop working.
 - Skip features, options and flexibility nobody asked for, and name them in one line.
@@ -38,7 +39,7 @@ Pick the first row that matches:
 | Markup, styling, copy, config | None. Say in one line that you skipped tests. |
 | New logic (branch, loop, parser, state, money, security) | One test at the seam, then `tester` green. |
 | Bug fix | First a test that reproduces it, `tester` confirms **red**, then fix, then `tester` green. Handed a reproducing test already confirmed red (by `bugfix`): start at the fix. |
-| Slice of a design doc, or touches audit trail, e-signatures, permissions or released records | Red/green per behaviour row, then one `skeptic` round (section 5). |
+| Slice of a design doc, or touches audit trail, e-signatures, permissions or released records | Red/green per behaviour row, then one `skeptic` round (section 6). |
 
 **Seam:** the public interface where behaviour is observable (component inputs/outputs and rendered DOM, a service's public methods, a reducer or selector, an HTTP endpoint). State it in one line. Ask the user only when it's a new module with more than one plausible seam.
 
@@ -52,17 +53,27 @@ Always run tests through `tester` with the spec plus anything that imports the c
 - Extend an existing spec file instead of adding one. Write one test per behaviour, not coverage.
 - Never skip, weaken or delete a test to get to green. If a test is wrong, say why and ask.
 
-## 5. Skeptic
+## 5. Check the fit
+
+When the change works, reread your diff against the written rules from section 1:
+- the repo's conventions and architecture rules,
+- a second way of doing something the repo already does one way,
+- lines that do not belong to the task,
+- workflow steps the repo requires (version bump, every language, spec in the right folder).
+
+Run lint on the touched projects through `junior`. Fix what you find yourself, and run `tester` again if a fix touched logic.
+
+## 6. Skeptic
 
 Only for the last row of the table. After everything is green, spawn `skeptic` with **only** the user's original request (verbatim), the design doc and Jira key if any, and the changed files. Never send your own reasoning.
 
-- `MUST FIX`: write a failing test that exposes it, fix it, run `tester` again.
+- `MUST FIX`: write a failing test that exposes it (a broken written rule needs no test), fix it, run `tester` again.
 - `CONSIDER`: list it in your final reply.
 - One round. If a second round seems needed, report what's open and let the user decide.
 
 ## Final reply
 
 Two to five lines:
-- What changed, plus tests added (file and name) and the `tester` result, if any.
+- What changed, plus tests added (file and name), the `tester` result, if any, and the lint result.
 - Skeptic verdict and open CONSIDER items, if run.
 - What you skipped, what you didn't verify, and any risk the user must know about.

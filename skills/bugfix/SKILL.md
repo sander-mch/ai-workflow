@@ -42,13 +42,13 @@ Uncommitted changes: ask first. Otherwise follow the repo's branch naming (`git 
 ## 5. Delegate
 
 1. **Fix: `build` skill.** Pass the expected/actual lines, the root cause, and the reproducing test (file and name), already confirmed red. `build` fixes and gets `tester` green. The reproducing test may not be changed to get green.
-2. **`skeptic` agent, always**, whatever `build` decided. Pass only the ticket key, the expected/actual/steps lines and the changed files, never the root-cause reasoning. Handle its verdict as in build section 5.
-3. **`review` skill** on the uncommitted changes. Must fix: fix with a test if it changes behaviour. Should fix outside the fix's own lines: list, don't widen the change.
+2. **`skeptic` agent, always**, whatever `build` decided. Pass only the ticket key, the expected/actual/steps lines and the changed files, never the root-cause reasoning. Handle its verdict as in build section 6.
+3. **`review` skill** on the uncommitted changes. Must fix: fix with a test if it changes behaviour. Should fix on the fix's own lines, including a broken repo rule: fix it. Should fix outside them: list, don't widen the change.
 4. **Final run:** `tester` on the full unit suite once, `junior` for lint and type-check. A failure that also fails on the default branch: list it, don't fix it.
 
 ## 6. Commit
 
-One commit, message starting with the key: `MCH-1234: <what was wrong>`. Don't push or open a PR unless asked.
+First do the steps the repo's rules require before a commit (a version bump, for example). Then one commit, in the repo's commit message format (its `CLAUDE.md`, or recent `git log`) with the key in it; with no format, `MCH-1234: <what was wrong>`. Don't push or open a PR unless asked.
 
 ## Final reply
 

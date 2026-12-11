@@ -2,14 +2,17 @@
 name: review
 description: >
   Quality review of a change: is the logic right, is it safe, does it hold
-  under real load, is risky code tested, is it fast enough, and is every line
-  needed. Reads the connected code, not only the diff. Each finding is
-  explained in plain English. Use for "review this", "code review", "review
-  the last commit", "review my PR", "is this over-engineered", /review.
+  under real load, is risky code tested, does it follow the repo's written
+  rules and conventions, is it fast enough, and is every line needed. Reads
+  the connected code, not only the diff. Each finding is explained in plain
+  English. Use for "review this", "code review", "review the last commit",
+  "review my PR", "is this over-engineered", "does this follow our
+  conventions", /review.
 ---
 
 Review a change like the senior developer who will be paged when it breaks.
-Order of importance: correct, safe, holds under load, tested, fast, lean.
+Order of importance: correct, safe, holds under load, tested, fits the repo,
+fast, lean.
 Lean still matters: every extra line must be read, tested and fixed later.
 This is a report the user asked for, so give it in full.
 
@@ -26,6 +29,10 @@ This is a report the user asked for, so give it in full.
 - Find the expected load in the repo (README, deploy config): one person
   running a script, or many users and processes at once. Judge scale against
   that, and say which load you assumed.
+- Read the written rules: `AGENTS.md`, the repo's `CLAUDE.md` (and any in the
+  folders the change touches) and the lint config. They are the yardstick for
+  item 7 below. Look at the nearest existing feature that does the same kind
+  of thing: it shows how the repo already does it.
 
 ## 2. Look for
 
@@ -34,7 +41,9 @@ This is a report the user asked for, so give it in full.
    caller while the shared function stays broken.
 2. **Risk:** security holes (injection, weak randomness, secrets, missing
    checks on input from users), data loss (errors swallowed, writes in the
-   wrong order, no transaction).
+   wrong order, no transaction), lost data-integrity fields (who, when, why),
+   audit-trail entries or e-signature checks, and broken accessibility
+   (missing labels, no keyboard use, lost focus).
 3. **Scale:** fine for one user, wrong for many: check-then-write races, the
    same work done by every process, memory or lists that only grow, a query
    per item, O(n^2) on big input, per-process state that must be shared.
@@ -53,18 +62,39 @@ This is a report the user asked for, so give it in full.
    - split: one function doing several unrelated jobs, so it is hard to read
      or test. Split by job, never by line count, and never into helpers that
      exist only to make a function shorter.
+7. **Fit:** the change breaks a rule the repo has written down, or does
+   something the repo already does one way in a new way.
+   - convention: a written coding rule is broken (for example, in the
+     frontend: a hand-written `.subscribe()`, a `FormGroup` in store state,
+     `@Input` or `ngOnInit`, a function call in a template, Angular's `date`
+     pipe, an API call from a component, a key missing from one language).
+   - architecture: one of the drift signs the repo lists (a branch on
+     identity in shared code, a new widget or view type where only the data
+     source differs, a new input for context the existing data or DI already
+     carries).
+   - consistency: a second way to do something the repo already does one
+     way. Name the existing example and its path.
+   - footprint: lines that do not belong to the task: reformatting, renames,
+     drive-by refactors, edited generated files.
+   - workflow: a step the repo requires is missing (version bump, ticket key
+     in the commit message, spec in the right folder, both languages).
+   Do not repeat what the linter already enforces: run lint on the touched
+   projects through `junior` and report its failures as one finding.
 
 ## 3. Check before you report
 
 - Every finding needs a concrete case: "this input or situation leads to this
-  wrong result". No case, no finding.
+  wrong result". No case, no finding. For a fit finding the case is the rule
+  it breaks (file and heading) or the existing example it departs from (path).
 - Re-read the lines and confirm: the caller exists, the value can really be
   empty, the code really is unused.
 - A shortcut marked with a `shortcut:` (or older `lazy-senior:`) comment that names its limit is a
   decision, not a finding, unless the expected load already crosses it.
 - Propose the smallest fix that works. Prefer fixes that delete code. Never
   add layers, frameworks or config the problem does not need.
-- No style taste, no "consider", no vague worries.
+- No style taste, no "consider", no vague worries. A style finding must name
+  a written rule or an existing example in the repo; unwritten preferences
+  are not findings.
 
 ## 4. Output
 
@@ -74,10 +104,15 @@ term the first time you use it. The reader may never have seen this code.
 Start with `What this change does:` in two or three sentences.
 
 Then the findings in three groups, skip empty groups:
-- **Must fix:** bug, security, data loss, breaks at the expected load.
+- **Must fix:** bug, security, data loss, lost audit or e-signature data,
+  breaks at the expected load, an architecture drift sign the repo's rules
+  say to stop for.
 - **Should fix:** risky code without a test, real slowness, duplication, a
-  function that mixes jobs, code that should not exist. A test that cannot fail counts as missing: the expected value is computed the way the code computes it, it mocks the thing under test, or it never reaches the new branch.
-
+  function that mixes jobs, code that should not exist, broken accessibility,
+  a broken convention or workflow rule, lines that do not belong to the task.
+  A test that cannot fail counts as missing: the expected value is computed
+  the way the code computes it, it mocks the thing under test, or it never
+  reaches the new branch.
 - **Nice to have:** small speed-ups, shorter forms.
 
 Number findings across all groups, so the user can say "fix 2 and 5".

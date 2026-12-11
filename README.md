@@ -104,7 +104,7 @@ General rule: **always-on principles in `AGENTS.md`, stack details in the repo's
 | main | session model | Designs, writes code and tests, applies fixes | Marks tests green without `tester` |
 | `junior` | Haiku | Broad searches, reading several files, web/docs lookups, lint and type-check runs | Edits, `--fix`, opinions |
 | `tester` | Haiku | Runs the test command, reports PASS/FAIL/ERROR with verbatim output | Edits, suggests fixes |
-| `skeptic` | inherit | Independent correctness review: request vs code, fake tests, breaking inputs, broken callers | Sees the author's reasoning; edits |
+| `skeptic` | inherit | Independent correctness review: request vs code, fake tests, breaking inputs, broken callers, broken repo rules | Sees the author's reasoning; edits |
 
 Helpers only report. All changes go through the main agent, so there's one place where decisions are made.
 
