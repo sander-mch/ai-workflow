@@ -18,7 +18,7 @@ Or inside Claude Code: `/plugin marketplace add sander-mch/ai-workflow`, then `/
 The plugin is installed for your user, so it works wherever you start Claude Code. Check:
 - `/plugin` lists `ai-workflow@ai-workflow` as enabled
 - `/agents` lists `junior`, `tester` and `skeptic`
-- typing `/ai-workflow:` shows `architect`, `build`, `bugfix` and `review`
+- typing `/ai-workflow:` shows `architect`, `build`, `bugfix`, `review` and `todo`
 
 `skeptic` and `tester` use skills from the `mes-agentic-harness` plugin, so install that plugin too.
 
@@ -143,6 +143,14 @@ Helpers only report. All changes go through the main agent, so there's one place
 
 Small change? Skip the plan and go straight to `/build <what you want>`.
 
+### 4. What to do next: todo
+
+`/todo` builds today's list fresh from GitHub, your local branches, Jira, your Orca bots (if you use Orca) and your own notes. It only reads; nothing is assigned, commented or pushed.
+
+- The first run asks for your repos and branch prefix and saves them in `~/.claude/todo/config.json`.
+- `/todo add waiting for QA on #123` keeps a note that no system knows, in `~/.claude/todo/notes.md`. `/todo done …` removes it.
+- Needs `gh` (signed in) and Python 3.9 or newer.
+
 ## Everyday prompts
 
 Plugin skills carry the plugin name: `/build` is typed `/ai-workflow:build`. Claude also picks the skills up on its own from what you ask, without the slash command.
@@ -154,6 +162,7 @@ Plugin skills carry the plugin name: `/build` is typed `/ai-workflow:build`. Cla
 /ai-workflow:build fix: expiry date before manufacture date is accepted
 /ai-workflow:build add a tooltip to the batch status badge
 /ai-workflow:review branch
+/ai-workflow:todo
 Use the junior agent to find every place that dispatches saveBatch
 Use the skeptic agent on my uncommitted changes. The requirement was: …
 ```

@@ -6,7 +6,7 @@
         {
         "name": "ai-workflow",
         "source": "./",
-        "description": "Plan, build and review with proof scaled to risk: /architect, /build, /review and the junior, tester and skeptic agents."
+        "description": "Plan, build and review with proof scaled to risk: /architect, /build, /review, /todo and the junior, tester and skeptic agents."
         }
     ]
 }
