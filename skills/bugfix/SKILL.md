@@ -33,7 +33,7 @@ Uncommitted changes: ask first. Otherwise follow the repo's branch naming (`git 
 
 ## 4. Confirm the bug — gate
 
-- Write one test at the seam that follows the ticket's steps and asserts the **expected** behaviour (build section 4 applies). Put the ticket key in a comment above it.
+- Write one test at the seam that follows the ticket's steps and asserts the **expected** behaviour (build section 4 applies). Put the ticket key in a comment above it: only the key, no explanation.
 - Run it through `tester`: it must be **red for the reason the ticket describes**. UI-only bug: also have `tester` reproduce the steps in Chrome.
 - **Green:** the bug isn't in this code. Stop, report what you tested, draft a ticket comment asking for what's missing.
 - **Red for another reason:** fix the test, not the code.
@@ -41,7 +41,7 @@ Uncommitted changes: ask first. Otherwise follow the repo's branch naming (`git 
 
 ## 5. Delegate
 
-1. **Fix: `build` skill.** Pass the expected/actual lines, the root cause, and the reproducing test (file and name), already confirmed red. `build` fixes and gets `tester` green. The reproducing test may not be changed to get green.
+1. **Fix: `build` skill.** Pass the expected/actual lines, the root cause, and the reproducing test (file and name), already confirmed red. `build` fixes and gets `tester` green; its no-comments rule holds here too, so the story of the bug goes in the commit message and your reply, not in the code. The reproducing test may not be changed to get green.
 2. **`skeptic` agent, always**, whatever `build` decided. Pass only the ticket key, the expected/actual/steps lines and the changed files, never the root-cause reasoning. Handle its verdict as in build section 6.
 3. **`review` skill** on the uncommitted changes. Must fix: fix with a test if it changes behaviour. Should fix on the fix's own lines, including a broken repo rule: fix it. Should fix outside them: list, don't widen the change.
 4. **Final run:** `tester` on the full unit suite once, `junior` for lint and type-check. A failure that also fails on the default branch: list it, don't fix it.
