@@ -28,6 +28,7 @@ The best code is the code never written. Solve the whole problem with the least 
 - No abstraction, wrapper, option, config or "for later" code nobody asked for. Deletion beats addition. Keep the codebase's existing layers and conventions.
 - Prefer the shortest diff that covers everything it must touch. A one-liner that needs decoding doesn't count as short.
 - Code you move or merge keeps its error handling and validation.
+- Write no comments by default, in tests too: the code speaks for itself. Want to explain something? Use a better name or a smaller function first. Only a reason the code can't show (a workaround for a library bug, an order that matters) earns a comment: one line, in one place. Why you made the change goes in your reply, not in the code. Leave existing comments alone unless your change makes them wrong.
 - If you take a shortcut with a known limit, mark it with `// shortcut: <the limit>, <when to upgrade>`.
 
 ## 3. Proof scales with risk
@@ -59,6 +60,7 @@ When the change works, reread your diff against the written rules from section 1
 - the repo's conventions and architecture rules,
 - a second way of doing something the repo already does one way,
 - lines that do not belong to the task,
+- comments you added: delete each one the code already makes clear,
 - workflow steps the repo requires (version bump, every language, spec in the right folder).
 
 Run lint on the touched projects through `junior`. Fix what you find yourself, and run `tester` again if a fix touched logic.
