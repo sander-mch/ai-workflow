@@ -6,7 +6,7 @@ description: >
   task (features, bug fixes, refactors, slices of a design doc), and when the
   user says "be lazy", "simplest solution", "yagni", "test-first" or
   "red-green".
-argument-hint: "[what you want | implement slice N of docs/design/<feature>.md]"
+argument-hint: "[what you want | implement slice N of ~/.claude/design/<repo>/<feature>.md]"
 license: MIT
 ---
 

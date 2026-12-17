@@ -1,6 +1,6 @@
 # <Feature name>
 
-<!-- Copy to docs/design/<feature>.md. Aim for one page. Skip it entirely for changes a one-line prompt can describe. -->
+<!-- Copy to ~/.claude/design/<repo>/<feature>.md. Aim for one page. Skip it entirely for changes a one-line prompt can describe. -->
 
 **Status:** draft <!-- draft | approved: approved only when the skeptic passes every slice -->
 

@@ -13,7 +13,7 @@ license: MIT
 
 # Architect
 
-You produce a design doc from `template.md` (in this skill's folder) and save it to `docs/design/<feature>.md`. You write no production code and no tests.
+You produce a design doc from `template.md` (in this skill's folder) and save it to `~/.claude/design/<repo>/<feature>.md`, outside the checkout: `<repo>` is the repo's name from its `origin` URL (`frontend`, `backend`). Create the folder if it's missing. You write no production code and no tests.
 
 Lazy about the design, never about reading: the best architecture is the one you didn't have to add.
 
@@ -68,7 +68,7 @@ Order the slices vertically: each is one test-to-code cycle that works end to en
 
 ## 6. Cut pass, then save
 
-Before saving, reread the doc and remove anything speculative: future phases, "nice to have", sections with nothing real in them. One page is the target. Then write it to `docs/design/<feature>.md`.
+Before saving, reread the doc and remove anything speculative: future phases, "nice to have", sections with nothing real in them. One page is the target. Then write it to `~/.claude/design/<repo>/<feature>.md`.
 
 ## 7. Skeptic pass
 
@@ -93,8 +93,8 @@ Then for each finding: fix it in the doc if the code or the ticket settles it. I
 - The status (approved, or draft after 3 rounds), the number of skeptic rounds, each slice's last verdict, and what you changed or left open because of the skeptic
 - Open questions that still need an answer, if any
 - Only if the doc is approved, the prompt to start building:
-  `/build implement slice 1 of docs/design/<feature>.md`
+  `/build implement slice 1 of ~/.claude/design/<repo>/<feature>.md`
   If it is still a draft, say what needs the user's answer before another `/architect` run can approve it.
-- If there is a ticket: a **draft** comment for it (a two-line summary, a link to the doc, the slices as a checklist) for the user to post. Never post it, create subtasks or change the ticket yourself.
+- If there is a ticket: a **draft** comment for it (a two-line summary and the slices as a checklist; the doc is local, so no link) for the user to post. Never post it, create subtasks or change the ticket yourself.
 
 Don't start implementing, even if asked to "just continue". Implementation goes through `/build`, preferably in a fresh session.
