@@ -31,7 +31,16 @@ A plugin ships skills and agents, but not always-on rules or permissions. Add th
 
 ### Updates
 
-Run `/plugin` and update `ai-workflow`, or turn on auto-update for the marketplace there.
+Auto-update is off by default for this marketplace. Turn it on once:
+
+1. Run `/plugin` and open the **Marketplaces** tab.
+2. Select `ai-workflow` and turn auto-update on.
+
+Claude Code then checks for a new version within ten minutes of your first message in a session. Run `/reload-plugins` to use it right away, or it loads the next time you start Claude Code.
+
+Without auto-update: run `/plugin` and update `ai-workflow` yourself.
+
+`AGENTS.md` and the deny list never update by themselves. When they change, copy them again (see above).
 
 ### Recommended layout
 
