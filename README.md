@@ -115,7 +115,7 @@ General rule: **always-on principles in `AGENTS.md`, stack details in the repo's
 | `tester` | Haiku | Runs the test command, reports PASS/FAIL/ERROR with verbatim output | Edits, suggests fixes |
 | `skeptic` | Sonnet | Independent correctness review: request vs code, fake tests, breaking inputs, broken callers, broken repo rules | Sees the author's reasoning; edits |
 | `finder` | Sonnet | `/review ultra`: reviews for one focus (bugs, GMP and security, or rules and KISS) | Sees the other finders' findings; edits |
-| `challenger` | inherit | `/review ultra`: tries to prove each finding wrong against the code | Adds findings of its own; edits |
+| `challenger` | inherit | `/review med` and `ultra`: tries to prove each finding wrong against the code | Adds findings of its own; edits |
 
 Helpers only report. All changes go through the main agent, so there's one place where decisions are made.
 
@@ -140,7 +140,7 @@ Helpers only report. All changes go through the main agent, so there's one place
 | Plan | `/architect <feature>` | A one-page design doc. Skipped for changes one prompt can describe. |
 | Build | `/build implement slice N of ~/.claude/design/<repo>/<feature>.md` | Tests and code, one vertical slice at a time |
 | Verify | automatic inside `/build` | Proof scales with risk (see below) |
-| Review | `/review [med \| ultra]` | Plain-English report for a PR, branch or commit. `med` adds `skeptic` as a second, independent reviewer. `ultra` runs a panel: three `finder` agents (bugs, GMP and security, rules and KISS) and a `challenger` that tries to knock down every finding |
+| Review | `/review [med \| ultra]` | Plain-English report for a PR, branch or commit. `med` adds a `challenger` that tries to knock down every finding. `ultra` runs a panel: three `finder` agents (bugs, GMP and security, rules and KISS) and a `challenger` that tries to knock down every finding |
 | Bug | `/bugfix MCH-1234` | Read ticket → find cause → failing test (`tester` red), then hands off to `build` → `skeptic` → `review` → full suite + lint → commit, plus a ticket comment draft |
 
 `/build` picks how much proof a change needs:

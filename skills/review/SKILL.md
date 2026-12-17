@@ -7,8 +7,8 @@ description: >
   the connected code, not only the diff. Each finding is explained in plain
   English. Use for "review this", "code review", "review the last commit",
   "review my PR", "is this over-engineered", "does this follow our
-  conventions", /review. Add `med` for a second, independent reviewer, or
-  `ultra` for a panel of four agents.
+  conventions", /review. Add `med` for an agent that challenges every
+  finding, or `ultra` for a panel of four agents.
 argument-hint: "[med | ultra] [what to review]"
 ---
 
@@ -23,8 +23,8 @@ This is a report the user asked for, so give it in full.
 The first word of the request sets the level; the rest says what to review.
 
 - **Default:** you review alone.
-- **`med`** (or `medium`): you review, and the `skeptic` agent reviews the
-  same change on its own.
+- **`med`** (or `medium`): you review, then the `challenger` agent tries to
+  knock down every finding.
 - **`ultra`:** a panel of four agents. Three `finder` agents each look for one
   kind of problem, and the `challenger` agent tries to knock down every
   finding. You don't review yourself: you run the panel (section 5) and
@@ -35,11 +35,6 @@ The first word of the request sets the level; the rest says what to review.
 - Review what the user names: uncommitted or staged changes, a branch, a PR
   link, or files. Nothing named: the uncommitted changes, or the last commit
   if there are none.
-- At `med`, start the `skeptic` agent right away, so it works while you read.
-  Give it only: what is reviewed and the command that shows its diff
-  (`git diff`, `git diff <base>...<branch>`, `gh pr diff <n> -R <owner/repo>`),
-  the PR description or the user's request, the Jira key if any, and the
-  changed files. Never your own findings.
 - Read the diff, then the code it touches: callers of every changed function,
   the functions it calls, the tests, the README.
 - Trace the real flow: where data comes in, what is stored, what goes out.
@@ -102,9 +97,6 @@ The first word of the request sets the level; the rest says what to review.
 
 ## 3. Check before you report
 
-- At `med`, wait for the `skeptic` and merge its findings into yours. Check each one
-  like your own, with the rules below: a finding you both have is one
-  finding, and one you can't confirm in the code is dropped.
 - Every finding needs a concrete case: "this input or situation leads to this
   wrong result". No case, no finding. For a fit finding the case is the rule
   it breaks (file and heading) or the existing example it departs from (path).
@@ -117,6 +109,11 @@ The first word of the request sets the level; the rest says what to review.
 - No style taste, no "consider", no vague worries. A style finding must name
   a written rule or an existing example in the repo; unwritten preferences
   are not findings.
+- At `med`, send your checked findings to `challenger`, numbered F1, F2… and
+  word for word, with what is reviewed, the command that shows its diff
+  (`git diff`, `git diff <base>...<branch>`, `gh pr diff <n> -R <owner/repo>`),
+  the changed files, the expected load and the request. Never your reasoning.
+  Report what it kept, as in step 4 of section 5. No findings: skip it.
 
 ## 4. Output
 
@@ -152,14 +149,12 @@ End with:
 - `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`
 - `Lean: -<N> lines possible.` when lean findings exist.
 - `Not checked:` one line, if something mattered and you could not check it.
-- At `med`, `Skeptic:` its verdict, the numbers of the findings only it
-  found, and each MUST FIX of its that you dropped, with the reason.
-- At `ultra`, `Challenged away:` one line per dropped finding (its id, what
-  it claimed, the challenger's reason), and `Panel:` per finder, how many it
-  found and how many were kept.
+- At `med` and `ultra`, `Challenged away:` one line per dropped finding (its
+  id, what it claimed, the challenger's reason).
+- At `ultra`, `Panel:` per finder, how many it found and how many were kept.
 
 Nothing found: `What this change does:`, then `Looks good. Ship.`, one line
-on what you checked, and the `Skeptic:` or panel lines.
+on what you checked, and at `ultra` the panel lines.
 
 ## 5. Ultra: the panel
 
