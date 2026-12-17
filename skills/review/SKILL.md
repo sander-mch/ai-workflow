@@ -152,7 +152,8 @@ End with:
 - `Not checked:` one line, if something mattered and you could not check it.
 - At `med`, `Disputed:` one line per finding you and the skeptic still
   disagree on: what it claims, your view, its view. Then `Agreement:` how
-  many each of you found, and how many were agreed, withdrawn and disputed.
+  many each of you found, how many were agreed, withdrawn and disputed, and
+  how many rounds it took.
 - At `ultra`, `Challenged away:` one line per dropped finding (its id, what
   it claimed, the challenger's reason), and `Panel:` per finder, how many it
   found and how many were kept.
@@ -174,15 +175,18 @@ only when you both agree on it. Nobody drops another's finding alone.
      to judge them by the rules in `agents/challenger.md` of this plugin
      (two folders up from this skill). Continue the same skeptic with
      SendMessage, so it keeps what it read. Never send your reasoning.
-2. **One round to settle.** Each rejected finding goes back to the one who
-   found it, with the objection, once: withdraw it, or answer with
-   evidence (file:line, a caller, a value that really occurs). Send the
-   skeptic your objections and your answers in one message, and weigh its
-   answers by section 3 as strictly as your own findings.
+2. **Settle, at most 4 rounds.** In each round, every finding still rejected
+   goes back to the one who found it, with the latest objection: withdraw
+   it, or answer with new evidence (file:line, a caller, a value that
+   really occurs). The other then rechecks it in the code and accepts or
+   rejects it again. Send the skeptic your objections and answers in one
+   message per round, and weigh its answers by section 3 as strictly as
+   your own findings. Stop early when nothing is rejected anymore, or when
+   a round brings no new evidence.
 3. **Result.** Both accept: it goes in the report. Agreed on the problem but
    not on the severity: use the lower one. Withdrawn by the one who found
-   it: left out. Still rejected after the round: `Disputed:`, for the user
-   to decide, never in the findings or the verdict.
+   it: left out. Still rejected after the last round: `Disputed:`, for the
+   user to decide, never in the findings or the verdict.
 
 ## 6. Ultra: the panel
 
