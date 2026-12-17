@@ -17,7 +17,7 @@ Or inside Claude Code: `/plugin marketplace add sander-mch/ai-workflow`, then `/
 
 The plugin is installed for your user, so it works wherever you start Claude Code. Check:
 - `/plugin` lists `ai-workflow@ai-workflow` as enabled
-- `/agents` lists `junior`, `tester` and `skeptic`
+- `/agents` lists `junior`, `tester`, `skeptic`, `finder` and `challenger`
 - typing `/ai-workflow:` shows `architect`, `build`, `bugfix` and `review`
 
 `skeptic` and `tester` use skills from the `mes-agentic-harness` plugin, so install that plugin too.
@@ -113,7 +113,9 @@ General rule: **always-on principles in `AGENTS.md`, stack details in the repo's
 | main | session model | Designs, writes code and tests, applies fixes | Marks tests green without `tester` |
 | `junior` | Haiku | Broad searches, reading several files, web/docs lookups, lint and type-check runs | Edits, `--fix`, opinions |
 | `tester` | Haiku | Runs the test command, reports PASS/FAIL/ERROR with verbatim output | Edits, suggests fixes |
-| `skeptic` | inherit | Independent correctness review: request vs code, fake tests, breaking inputs, broken callers, broken repo rules | Sees the author's reasoning; edits |
+| `skeptic` | Sonnet | Independent correctness review: request vs code, fake tests, breaking inputs, broken callers, broken repo rules | Sees the author's reasoning; edits |
+| `finder` | Sonnet | `/review ultra`: reviews for one focus (bugs, GMP and security, or rules and KISS) | Sees the other finders' findings; edits |
+| `challenger` | inherit | `/review ultra`: tries to prove each finding wrong against the code | Adds findings of its own; edits |
 
 Helpers only report. All changes go through the main agent, so there's one place where decisions are made.
 
@@ -138,7 +140,7 @@ Helpers only report. All changes go through the main agent, so there's one place
 | Plan | `/architect <feature>` | A one-page design doc. Skipped for changes one prompt can describe. |
 | Build | `/build implement slice N of ~/.claude/design/<repo>/<feature>.md` | Tests and code, one vertical slice at a time |
 | Verify | automatic inside `/build` | Proof scales with risk (see below) |
-| Review | `/review` | Plain-English report for a PR, branch or commit, with a second, independent look from `skeptic` |
+| Review | `/review [med \| ultra]` | Plain-English report for a PR, branch or commit. `med` adds `skeptic` as a second, independent reviewer. `ultra` runs a panel: three `finder` agents (bugs, GMP and security, rules and KISS) and a `challenger` that tries to knock down every finding |
 | Bug | `/bugfix MCH-1234` | Read ticket → find cause → failing test (`tester` red), then hands off to `build` → `skeptic` → `review` → full suite + lint → commit, plus a ticket comment draft |
 
 `/build` picks how much proof a change needs:
@@ -163,6 +165,7 @@ Plugin skills carry the plugin name: `/build` is typed `/ai-workflow:build`. Cla
 /ai-workflow:build fix: expiry date before manufacture date is accepted
 /ai-workflow:build add a tooltip to the batch status badge
 /ai-workflow:review branch
+/ai-workflow:review ultra https://github.com/<owner>/<repo>/pull/123
 Use the junior agent to find every place that dispatches saveBatch
 Use the skeptic agent on my uncommitted changes. The requirement was: …
 ```
