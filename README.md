@@ -129,7 +129,7 @@ Helpers only report. All changes go through the main agent, so there's one place
 | Plan | `/architect <feature>` | A one-page design doc. Skipped for changes one prompt can describe. |
 | Build | `/build implement slice N of ~/.claude/design/<repo>/<feature>.md` | Tests and code, one vertical slice at a time |
 | Verify | automatic inside `/build` | Proof scales with risk (see below) |
-| Review | `/review` | Plain-English report for a PR, branch or commit |
+| Review | `/review` | Plain-English report for a PR, branch or commit, with a second, independent look from `skeptic` |
 | Bug | `/bugfix MCH-1234` | Read ticket → find cause → failing test (`tester` red), then hands off to `build` → `skeptic` → `review` → full suite + lint → commit, plus a ticket comment draft |
 
 `/build` picks how much proof a change needs:

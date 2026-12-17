@@ -21,6 +21,12 @@ This is a report the user asked for, so give it in full.
 - Review what the user names: uncommitted or staged changes, a branch, a PR
   link, or files. Nothing named: the uncommitted changes, or the last commit
   if there are none.
+- Start the `skeptic` agent right away, so it works while you read. Give it
+  only: what is reviewed and the command that shows its diff (`git diff`,
+  `git diff <base>...<branch>`, `gh pr diff <n> -R <owner/repo>`), the PR
+  description or the user's request, the Jira key if any, and the changed
+  files. Never your own findings. Skip it when this session already ran a
+  `skeptic` round on this change (`bugfix` does that before it calls you).
 - Read the diff, then the code it touches: callers of every changed function,
   the functions it calls, the tests, the README.
 - Trace the real flow: where data comes in, what is stored, what goes out.
@@ -83,6 +89,9 @@ This is a report the user asked for, so give it in full.
 
 ## 3. Check before you report
 
+- Wait for the `skeptic` and merge its findings into yours. Check each one
+  like your own, with the rules below: a finding you both have is one
+  finding, and one you can't confirm in the code is dropped.
 - Every finding needs a concrete case: "this input or situation leads to this
   wrong result". No case, no finding. For a fit finding the case is the rule
   it breaks (file and heading) or the existing example it departs from (path).
@@ -130,8 +139,11 @@ End with:
 - `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`
 - `Lean: -<N> lines possible.` when lean findings exist.
 - `Not checked:` one line, if something mattered and you could not check it.
+- `Skeptic:` its verdict, the numbers of the findings only it found, and
+  each MUST FIX of its that you dropped, with the reason. If it didn't run,
+  say why.
 
-Nothing found: `What this change does:`, then `Looks good. Ship.` and one line
-on what you checked.
+Nothing found: `What this change does:`, then `Looks good. Ship.`, one line
+on what you checked, and the `Skeptic:` line.
 
 Lists findings, changes no code.
