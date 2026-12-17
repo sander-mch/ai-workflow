@@ -111,7 +111,7 @@ Helpers only report. All changes go through the main agent, so there's one place
 ### 3. The flow: plan → build → verify → review
 
 ```
-/ai-workflow:architect ──► docs/design/<feature>.md
+/ai-workflow:architect ──► ~/.claude/design/<repo>/<feature>.md
                         │  (one page: non-goals, reuse, seams,
                         │   behaviour table, slices)
                         ▼
@@ -127,7 +127,7 @@ Helpers only report. All changes go through the main agent, so there's one place
 | Step | Use | Output |
 |---|---|---|
 | Plan | `/architect <feature>` | A one-page design doc. Skipped for changes one prompt can describe. |
-| Build | `/build implement slice N of docs/design/<feature>.md` | Tests and code, one vertical slice at a time |
+| Build | `/build implement slice N of ~/.claude/design/<repo>/<feature>.md` | Tests and code, one vertical slice at a time |
 | Verify | automatic inside `/build` | Proof scales with risk (see below) |
 | Review | `/review` | Plain-English report for a PR, branch or commit |
 | Bug | `/bugfix MCH-1234` | Read ticket → find cause → failing test (`tester` red), then hands off to `build` → `skeptic` → `review` → full suite + lint → commit, plus a ticket comment draft |
@@ -149,7 +149,7 @@ Plugin skills carry the plugin name: `/build` is typed `/ai-workflow:build`. Cla
 
 ```text
 /ai-workflow:architect operators can record a deviation during a batch step
-/ai-workflow:build implement slice 1 of docs/design/batch-deviation.md
+/ai-workflow:build implement slice 1 of ~/.claude/design/backend/batch-deviation.md
 /ai-workflow:bugfix MCH-1234
 /ai-workflow:build fix: expiry date before manufacture date is accepted
 /ai-workflow:build add a tooltip to the batch status badge
@@ -162,7 +162,7 @@ Tip: start a fresh session per slice. The design doc carries the plan between se
 
 ## Design docs
 
-- Live in the repo that owns the feature: `<repo>/docs/design/<feature>.md`.
+- Live outside the checkout, in `~/.claude/design/<repo>/<feature>.md`. `<repo>` is the name in the repo's `origin` URL, so every worktree of a repo finds the same doc, removing a worktree keeps it, and there's nothing to commit or clean up. They're yours only: share what others need in the ticket.
 - **You own the expected values in the behaviour table.** The agent may propose rows, but tests are only as good as those values. Rows you haven't confirmed stay under Open questions.
 - Keep the Decisions section current while building.
 
