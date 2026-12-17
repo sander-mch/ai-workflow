@@ -25,3 +25,5 @@ FINDINGS:
 ```
 
 Severity follows section 4 of the skill: must fix, should fix, nice to have. Nothing found: `FINDINGS: none` and one line on what you checked.
+
+Later you may get findings of yours that a challenger dropped, with its reasons. Recheck each one in the code. Reply per finding: `WITHDRAW - <why>`, or `DEFEND - <new evidence: file:line, a caller, a value that really occurs>`. Repeating your first claim is not a defence.

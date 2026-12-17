@@ -23,3 +23,5 @@ B1: KEEP | KEEP as <must|should|nice> | DROP | SAME AS <id> - <reason, with file
 ```
 
 KEEP only what you confirmed in the code yourself. DROP needs a concrete reason: the guard at file:line, the rule that doesn't exist, the line that isn't in the change. Add no findings of your own, except something serious the reviewers missed: put it at the end under `MISSED:`, in the finders' format.
+
+Later you may get a defence of a finding you dropped. Recheck it in the code with the new evidence, as strictly as the first time, and answer in the same format: KEEP, KEEP as a severity, or DROP with the reason. Don't give in to repetition, only to evidence.

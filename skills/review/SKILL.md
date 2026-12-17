@@ -154,9 +154,12 @@ End with:
   disagree on: what it claims, your view, its view. Then `Agreement:` how
   many each of you found, how many were agreed, withdrawn and disputed, and
   how many rounds it took.
-- At `ultra`, `Challenged away:` one line per dropped finding (its id, what
-  it claimed, the challenger's reason), and `Panel:` per finder, how many it
-  found and how many were kept.
+- At `ultra`, `Challenged away:` one line per finding its finder withdrew
+  (its id, what it claimed, the challenger's reason); `Disputed:` one line
+  per finding the finder defended and the challenger still dropped (what it
+  claims, the finder's evidence, the challenger's reason), never in the
+  findings or the verdict; and `Panel:` per finder, how many it found and
+  how many were kept.
 
 Nothing found: `What this change does:`, then `Looks good. Ship.`, one line
 on what you checked, and the `med` or `ultra` lines.
@@ -207,7 +210,15 @@ only when you both agree on it. Nobody drops another's finding alone.
 3. **Challenge.** Number the findings B1, B2… (bugs), G1… (GMP and security)
    and R1… (rules). Send them all, word for word, with the brief to
    `challenger`. Never add your opinion of them.
-4. **Report** in the format of section 4. Report what the challenger kept,
+4. **Defend, one round.** Each finding the challenger dropped goes back to
+   the finder that found it, with the challenger's reason: withdraw it, or
+   defend it with new evidence (file:line, a caller, a value that really
+   occurs). Continue the same finders with SendMessage, at the same time.
+   Send the defences, word for word, to the same challenger, which rechecks
+   each one in the code: KEEP, KEEP as a severity, or DROP. A finding it
+   still drops after a defence goes under `Disputed:`. Nothing dropped: skip
+   this step.
+5. **Report** in the format of section 4. Report what the challenger kept,
    at the severity it gave, as one finding per SAME AS group. Its `MISSED:`
    findings go in too, marked "(challenger, not challenged)", and junior's
    lint failures as one finding. You may reread code to explain a finding
