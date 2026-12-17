@@ -1,6 +1,6 @@
 ---
 name: challenger
-description: Adversarial judge for the review skill (levels med and ultra). Gets the findings of a review and tries to prove each one wrong against the code. Read-only.
+description: Adversarial judge in the review panel (review skill, level ultra). Gets the findings of the three finders and tries to prove each one wrong against the code. Read-only.
 model: inherit
 tools: Read, Grep, Glob, Bash
 ---

@@ -7,8 +7,8 @@ description: >
   the connected code, not only the diff. Each finding is explained in plain
   English. Use for "review this", "code review", "review the last commit",
   "review my PR", "is this over-engineered", "does this follow our
-  conventions", /review. Add `med` for an agent that challenges every
-  finding, or `ultra` for a panel of four agents.
+  conventions", /review. Add `med` for a second reviewer that must agree
+  with every finding, or `ultra` for a panel of four agents.
 argument-hint: "[med | ultra] [what to review]"
 ---
 
@@ -23,11 +23,12 @@ This is a report the user asked for, so give it in full.
 The first word of the request sets the level; the rest says what to review.
 
 - **Default:** you review alone.
-- **`med`** (or `medium`): you review, then the `challenger` agent tries to
-  knock down every finding.
+- **`med`** (or `medium`): you and the `skeptic` agent each review the change,
+  then check each other's findings. Only what you both agree on is reported
+  (section 5).
 - **`ultra`:** a panel of four agents. Three `finder` agents each look for one
   kind of problem, and the `challenger` agent tries to knock down every
-  finding. You don't review yourself: you run the panel (section 5) and
+  finding. You don't review yourself: you run the panel (section 6) and
   write the report.
 
 ## 1. Understand first
@@ -35,6 +36,11 @@ The first word of the request sets the level; the rest says what to review.
 - Review what the user names: uncommitted or staged changes, a branch, a PR
   link, or files. Nothing named: the uncommitted changes, or the last commit
   if there are none.
+- At `med`, start the `skeptic` agent right away, so it works while you read.
+  Give it only: what is reviewed and the command that shows its diff
+  (`git diff`, `git diff <base>...<branch>`, `gh pr diff <n> -R <owner/repo>`),
+  the changed files, the expected load, the PR description or the user's
+  request, and the Jira key if any. Never your own findings.
 - Read the diff, then the code it touches: callers of every changed function,
   the functions it calls, the tests, the README.
 - Trace the real flow: where data comes in, what is stored, what goes out.
@@ -109,11 +115,6 @@ The first word of the request sets the level; the rest says what to review.
 - No style taste, no "consider", no vague worries. A style finding must name
   a written rule or an existing example in the repo; unwritten preferences
   are not findings.
-- At `med`, send your checked findings to `challenger`, numbered F1, F2… and
-  word for word, with what is reviewed, the command that shows its diff
-  (`git diff`, `git diff <base>...<branch>`, `gh pr diff <n> -R <owner/repo>`),
-  the changed files, the expected load and the request. Never your reasoning.
-  Report what it kept, as in step 4 of section 5. No findings: skip it.
 
 ## 4. Output
 
@@ -149,14 +150,41 @@ End with:
 - `Verdict: Ship.` or `Verdict: fix 1 and 3 first.`
 - `Lean: -<N> lines possible.` when lean findings exist.
 - `Not checked:` one line, if something mattered and you could not check it.
-- At `med` and `ultra`, `Challenged away:` one line per dropped finding (its
-  id, what it claimed, the challenger's reason).
-- At `ultra`, `Panel:` per finder, how many it found and how many were kept.
+- At `med`, `Disputed:` one line per finding you and the skeptic still
+  disagree on: what it claims, your view, its view. Then `Agreement:` how
+  many each of you found, and how many were agreed, withdrawn and disputed.
+- At `ultra`, `Challenged away:` one line per dropped finding (its id, what
+  it claimed, the challenger's reason), and `Panel:` per finder, how many it
+  found and how many were kept.
 
 Nothing found: `What this change does:`, then `Looks good. Ship.`, one line
-on what you checked, and at `ultra` the panel lines.
+on what you checked, and the `med` or `ultra` lines.
 
-## 5. Ultra: the panel
+## 5. Med: agree with the skeptic
+
+You are reviewer A, the `skeptic` is reviewer B. A finding goes in the report
+only when you both agree on it. Nobody drops another's finding alone.
+
+1. **Exchange.** When your findings are checked (section 3) and the skeptic
+   has answered:
+   - Check each of its findings as if it were your own (section 3): accept
+     it, or reject it with a concrete reason (the guard at file:line, the
+     rule that doesn't exist, the line that isn't in the change).
+   - Send it your findings, numbered A1, A2… and word for word, and ask it
+     to judge them by the rules in `agents/challenger.md` of this plugin
+     (two folders up from this skill). Continue the same skeptic with
+     SendMessage, so it keeps what it read. Never send your reasoning.
+2. **One round to settle.** Each rejected finding goes back to the one who
+   found it, with the objection, once: withdraw it, or answer with
+   evidence (file:line, a caller, a value that really occurs). Send the
+   skeptic your objections and your answers in one message, and weigh its
+   answers by section 3 as strictly as your own findings.
+3. **Result.** Both accept: it goes in the report. Agreed on the problem but
+   not on the severity: use the lower one. Withdrawn by the one who found
+   it: left out. Still rejected after the round: `Disputed:`, for the user
+   to decide, never in the findings or the verdict.
+
+## 6. Ultra: the panel
 
 1. **Brief.** Write down, once: what is reviewed, the command that shows its
    diff, the changed files, the expected load (section 1), the PR
