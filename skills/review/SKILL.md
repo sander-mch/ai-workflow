@@ -166,11 +166,11 @@ on what you checked, and at `ultra` the panel lines.
 2. **Find.** In one message, so they run at the same time, start three
    `finder` agents with the brief and one focus each, and `junior` on the
    lint run of item 7:
-   - **Bugs:** items 1, 3, 4 and 5 of section 2, and whether the change does
-     what the request and the ticket ask.
-   - **GMP and security:** item 2 of section 2, and the never-cut list in
-     `AGENTS.md`.
-   - **Rules and KISS:** items 6 and 7 of section 2.
+   - **Bugs**, on model `opus`: items 1, 3, 4 and 5 of section 2, and whether
+     the change does what the request and the ticket ask.
+   - **GMP and security**, on model `opus`: item 2 of section 2, and the
+     never-cut list in `AGENTS.md`.
+   - **Rules and KISS**, on the agent's own model: items 6 and 7 of section 2.
    No finder sees another's findings.
 3. **Challenge.** Number the findings B1, B2… (bugs), G1… (GMP and security)
    and R1… (rules). Send them all, word for word, with the brief to

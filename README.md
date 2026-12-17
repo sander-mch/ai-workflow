@@ -114,7 +114,7 @@ General rule: **always-on principles in `AGENTS.md`, stack details in the repo's
 | `junior` | Haiku | Broad searches, reading several files, web/docs lookups, lint and type-check runs | Edits, `--fix`, opinions |
 | `tester` | Haiku | Runs the test command, reports PASS/FAIL/ERROR with verbatim output | Edits, suggests fixes |
 | `skeptic` | Sonnet | Independent correctness review: request vs code, fake tests, breaking inputs, broken callers, broken repo rules | Sees the author's reasoning; edits |
-| `finder` | Sonnet | `/review ultra`: reviews for one focus (bugs, GMP and security, or rules and KISS) | Sees the other finders' findings; edits |
+| `finder` | Opus for bugs and GMP/security, Sonnet for rules | `/review ultra`: reviews for one focus (bugs, GMP and security, or rules and KISS) | Sees the other finders' findings; edits |
 | `challenger` | inherit | `/review med` and `ultra`: tries to prove each finding wrong against the code | Adds findings of its own; edits |
 
 Helpers only report. All changes go through the main agent, so there's one place where decisions are made.
