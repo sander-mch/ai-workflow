@@ -1,6 +1,6 @@
 {
     "name": "ai-workflow",
-    "version": "0.4.3",
+    "version": "0.4.4",
     "description": "Lazy-senior workflow for the MES workspace: architect, build, bugfix and review skills plus junior, tester, skeptic, finder and challenger agents.",
     "author": {
         "name": "Sander"

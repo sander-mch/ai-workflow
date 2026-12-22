@@ -82,6 +82,9 @@ The first word of the request sets the level; the rest says what to review.
    - split: one function doing several unrelated jobs, so it is hard to read
      or test. Split by job, never by line count, and never into helpers that
      exist only to make a function shorter.
+   - comment: a comment or doc comment (`/** */`) that says what the code or
+     a name already says. Delete it. Only a reason the code can't show (a
+     workaround for a library bug, an order that matters) stays.
 7. **Fit:** the change breaks a rule the repo has written down, or does
    something the repo already does one way in a new way.
    - convention: a written coding rule is broken (for example, in the
